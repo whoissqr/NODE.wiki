@@ -1,6 +1,6 @@
 Sometimes you just need to run a few totally independent tasks in parallel and your code will wait for all of them to finish and then present the results to browser.
 
-This can be done by using async.parallel(..) API.
+This can be done by using **async.parallel(..) API**.
 
 Here is a short snippet from my code:
 
