@@ -26,7 +26,7 @@ c) We can simply declare an array (lastE10stateArray) to hold the step 2 query r
    
     `/* step 1 query. */`
     `router.get('/step1', function(req, res) {
-		query.connectionParameters = 'postgres://MPRS_viewer:MPRS@172.xx.xx.xxx/someDB';      
+		query.connectionParameters = 'postgres://usr:pwd@172.xx.xx.xxx/someDB';      
 		var testers = new Array();	
 		query('SELECT DISTINCT \"testerid\" AS tester from lotintro', function(err, rows, result) {
 			assert.equal(rows, result.rows);
