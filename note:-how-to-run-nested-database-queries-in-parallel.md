@@ -12,9 +12,10 @@ c) We can simply declare an array (lastE10stateArray) to hold the step 2 query r
     `var lastE10stateArray = new Array();'
     //step 2 query
     `var getLastE10Status = function(testerid, cb) { // called once for each project row	    
-				query('SELECT * FROM e10state WHERE testerid=\''+testerid+'\' ORDER BY startdt DESC LIMIT 1', 
+				query('SELECT * FROM e10state WHERE testerid=\''+testerid+'\' xxxxxx', 
 					function(err, rows, result) {
-					if(err) return cb(err); // let Async know there was an error. Further processing will stop
+                    //let Async know there was an error. Further processing will stop
+					if(err) return cb(err); 
 					var lastE10state = {};
 					lastE10state["startdt"] = rows[0].startdt;
 					//... process database query results
