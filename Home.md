@@ -9,4 +9,8 @@ https://github.com/whoissqr/NODE/wiki/working-environment-setup
 How to run nested database queries in parallel?<br>
 https://github.com/whoissqr/NODE/wiki/note:-how-to-run-nested-database-queries-in-parallel
 
+how to run a few unrelated task in parallel in NODEJS?<br>
+https://github.com/whoissqr/NODE/wiki/how-to-run-a-few-unrelated-task-in-parallel-in-NODEJS
+
+
 
