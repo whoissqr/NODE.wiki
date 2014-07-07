@@ -3,13 +3,14 @@ step 1, I need to get a list of distinct tester names from database; <br>
 step 2, Then for each tester name, I want to retrieve its last record in a huge table. <br>
 
 Analysis:<br>
-a) step 1 is a prerequisite of step 2; therefore, step 2 queries need to be nested inside the call back of step 1 query. <br>
-b) And, the multiple queries for each tester in step 2 should be run in parallel to each other and how fast it can should be limited by database server capability; our http server shouldn't wait for each to complete and proceed with the next; here, the asynchronous feature of nodejs comes into the scene nicely. We can just make use of the **async.each(…) **api to implement this. <br>
+a) step 1 is a prerequisite of step 2; therefore, step 2 queries need to be placed inside the call back of step 1 query. <br>
+b) And, the multiple queries for each tester in step 2 should be run in parallel and how fast it can run should be limited by database server response only; our browser shouldn't wait for each to complete sequentially; here, the asynchronous feature of nodejs comes into the scene nicely. We can just make use of the **async.each(…) **api to implement this. <br>
 c) We can simply declare an array (lastE10stateArray) to hold the step 2 query result. For each query, it just pushes its processed database results to the array. 
   
 
-    //use this to hold all queries results
+    //use this to store all step 2 queries results
     `var lastE10stateArray = new Array();'
+    //step 2 query
     `var getLastE10Status = function(testerid, cb) { // called once for each project row	    
 				query('SELECT * FROM e10state WHERE testerid=\''+testerid+'\' ORDER BY startdt DESC LIMIT 1', 
 					function(err, rows, result) {
@@ -22,8 +23,8 @@ c) We can simply declare an array (lastE10stateArray) to hold the step 2 query r
 				});
     };`
    
-    `/* GET data from postgres page. */`
-    `router.get('/KYEC', function(req, res) {
+    `/* step 1 query. */`
+    `router.get('/step1', function(req, res) {
 		query.connectionParameters = 'postgres://MPRS_viewer:MPRS@172.22.150.178/dataloggerDB';      //connecting to xap-opsweb01
 		var testers = new Array();	
 		query('SELECT DISTINCT \"testerid\" AS tester from lotintro', function(err, rows, result) {
