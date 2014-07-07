@@ -4,19 +4,19 @@ This can be done by using async.parallel(..) API.
 
 Here is a short snippet from my code:
 
-    `async.parallel([ 
+          `async.parallel([ 
 				function(callback) {
 						//some db queries
-							callback();
+						callback();
 						
 				}, 
 				function(callback) {
 						//some db queries
-							callback();				
-				},			
-				function(callback) {
-                                                //some db queries
-                                                        callback();	
+						callback();				
+				},
+                function(callback) {
+						//some db queries
+						callback();				
 				}], 
 				function(err, results) {
 					if (err) {
@@ -25,4 +25,4 @@ Here is a short snippet from my code:
 					//now all parallel task have finished
 					console.log('now all query done, yeah!');
 					res.render('tt1', {devPkg:xxxxxx});								
-				});'
+			});'
