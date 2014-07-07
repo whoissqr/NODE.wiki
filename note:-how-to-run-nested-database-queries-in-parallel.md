@@ -4,7 +4,7 @@ step 2, Then for each tester name, I want to retrieve its last record in a huge 
 
 Analysis:<br>
 a) step 1 is a prerequisite of step 2; therefore, step 2 queries need to be nested inside the call back of step 1 query. <br>
-b) And, the multiple queries for each tester in step 2 should be run in parallel to each other and how fast it can should be limited by database server capability; our http server shouldn't wait for each to complete and proceed with the next; here, the asynchronous feature of nodejs comes into the scene nicely. We can just make use of the async.each(…) api to implement this. <br>
+b) And, the multiple queries for each tester in step 2 should be run in parallel to each other and how fast it can should be limited by database server capability; our http server shouldn't wait for each to complete and proceed with the next; here, the asynchronous feature of nodejs comes into the scene nicely. We can just make use of the **async.each(…) **api to implement this. <br>
 c) We can simply declare an array (lastE10stateArray) to hold the step 2 query result. For each query, it just pushes its processed database results to the array. 
   
 
@@ -32,8 +32,9 @@ c) We can simply declare an array (lastE10stateArray) to hold the step 2 query r
 				});
     };`
 
+    //step 1 query and its callback
     `router.get('/KKKK, function(req, res) {
-		query.connectionParameters = 'postgres://name:pwd@172.22.22.22/dataloggerDB';      
+		query.connectionParameters = 'postgres://name:pwd@172.22.22.22/someDB';      
 		var testers = new Array();	
 		query('SELECT DISTINCT \"testerid\" AS tester from lotintro', function(err, rows, result) {
 			assert.equal(rows, result.rows);
@@ -53,10 +54,10 @@ c) We can simply declare an array (lastE10stateArray) to hold the step 2 query r
 				for (var i = 0; i < lastE10stateArray.length; i++) {
 					var testerName = lastE10stateArray[i].testername;
 					if(testerName.search('93K')!=-1){
-    lastE10state_93k.push(lastE10stateArray[i]);
+                                lastE10state_93k.push(lastE10stateArray[i]);
 					}else{	
 	
-    lastE10state_t2k.push(lastE10stateArray[i]);
+                                lastE10state_t2k.push(lastE10stateArray[i]);
 					}
 				}       		        		        
 				res.render('dal', {t2ktesters:lastE10state_t2k, v93ktesters:lastE10state_93k});	
