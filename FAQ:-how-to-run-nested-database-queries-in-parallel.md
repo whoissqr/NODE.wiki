@@ -8,7 +8,7 @@ b) And, the multiple queries for each tester in step 2 should be run in parallel
 c) We can simply declare an array (lastE10stateArray) to hold the step 2 query result. For each query, it just pushes its processed database results to the array. 
   
 ```JavaScript
-// use this to store all step 2 queries results
+/* use this to store all step 2 queries results */
 var lastE10stateArray = new Array();'
 // step 2 query
 var getLastE10Status = function(testerid, cb) { // called once for each project row	    
