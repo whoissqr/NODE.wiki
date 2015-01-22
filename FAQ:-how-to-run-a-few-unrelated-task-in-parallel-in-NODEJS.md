@@ -6,20 +6,20 @@ Here is a short snippet from my code:
 
 ```JavaScript
 async.parallel([ 
-   	         function(callback) {
-			//some db queries
-			callback();
-				
-		 }, 
-		 function(callback) {
+                  function(callback) {
 			//some db queries
 			callback();				
-		 },
-                 function(callback) {
+		  },
+		  function(callback) {
 			//some db queries
 			callback();				
-		}], 
-		function(err, results) {
+		  },
+                  function(callback) {
+			//some db queries
+			callback();				
+		  }
+               ], 
+	       function(err, results) {
 			if (err) {
 				throw err;
 			}
