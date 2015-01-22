@@ -7,23 +7,23 @@ a) step 1 is a prerequisite of step 2; therefore, step 2 queries need to be plac
 b) And, the multiple queries for each tester in step 2 should be run in parallel and how fast it can run should be limited by database server response only; our browser shouldn't wait for each to complete sequentially; here, the asynchronous feature of nodejs comes into the scene nicely. We can just make use of the **async.each(…) **api to implement this. <br>
 c) We can simply declare an array (lastE10stateArray) to hold the step 2 query result. For each query, it just pushes its processed database results to the array. 
   
-
-    //use this to store all step 2 queries results
-    `var lastE10stateArray = new Array();'
-    //step 2 query
-    `var getLastE10Status = function(testerid, cb) { // called once for each project row	    
-				query('SELECT * FROM e10state WHERE testerid=\''+testerid+'\' xxxxxx', 
-					function(err, rows, result) {
-                    //let Async know there was an error. Further processing will stop
-					if(err) return cb(err); 
-					var lastE10state = {};
-					lastE10state["startdt"] = rows[0].startdt;
-					//... process database query results
-					lastE10stateArray.push(lastE10state);
-					cb(null); // no error, continue with next projectRow, if any
-				});
-    };`
-   
+```JavaScript
+//use this to store all step 2 queries results
+var lastE10stateArray = new Array();'
+//step 2 query
+var getLastE10Status = function(testerid, cb) { // called once for each project row	    
+query('SELECT * FROM e10state WHERE testerid=\''+testerid+'\' xxxxxx', 
+       function(err, rows, result) {
+                //let Async know there was an error. Further processing will stop
+		if(err) return cb(err); 
+		var lastE10state = {};
+		lastE10state["startdt"] = rows[0].startdt;
+		//... process database query results
+		lastE10stateArray.push(lastE10state);
+		cb(null); // no error, continue with next projectRow, if any
+	});
+};`
+```   
     `/* step 1 query. */`
     `router.get('/step1', function(req, res) {
 		query.connectionParameters = 'postgres://usr:pwd@172.xx.xx.xxx/someDB';      
