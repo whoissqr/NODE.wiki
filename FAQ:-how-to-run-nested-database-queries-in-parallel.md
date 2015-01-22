@@ -8,9 +8,9 @@ b) And, the multiple queries for each tester in step 2 should be run in parallel
 c) We can simply declare an array (lastE10stateArray) to hold the step 2 query result. For each query, it just pushes its processed database results to the array. 
   
 ```JavaScript
-//use this to store all step 2 queries results
+// use this to store all step 2 queries results
 var lastE10stateArray = new Array();'
-//step 2 query
+// step 2 query
 var getLastE10Status = function(testerid, cb) { // called once for each project row	    
 query('SELECT * FROM e10state WHERE testerid=\''+testerid+'\' xxxxxx', 
        function(err, rows, result) {
@@ -24,12 +24,14 @@ query('SELECT * FROM e10state WHERE testerid=\''+testerid+'\' xxxxxx',
 	});
 };`
 ```   
-    `/* step 1 query. */`
-    `router.get('/step1', function(req, res) {
-		query.connectionParameters = 'postgres://usr:pwd@172.xx.xx.xxx/someDB';      
-		var testers = new Array();	
-		query('SELECT DISTINCT \"testerid\" xxxxxx', function(err, rows, result) {
-			assert.equal(rows, result.rows);
+
+```JavaScript
+/* step 1 query. */
+router.get('/step1', function(req, res) {
+   	query.connectionParameters = 'postgres://usr:pwd@172.xx.xx.xxx/someDB';      
+	var testers = new Array();	
+	query('SELECT DISTINCT \"testerid\" xxxxxx', function(err, rows, result) {
+		assert.equal(rows, result.rows);
 			for (var i = 0; i < rows.length; i++) {
 				var testerName = rows[i].tester;
 				testers.push(testerName);			
@@ -45,4 +47,5 @@ query('SELECT * FROM e10state WHERE testerid=\''+testerid+'\' xxxxxx',
 				res.render('dal', {....:....});	
 			});
 		});
-    });`
+});
+```
