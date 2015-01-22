@@ -7,24 +7,24 @@ Here is a short snippet from my code:
 ```JavaScript
 async.parallel([ 
                   function(callback) {
-			//some db queries
-			callback();				
-		  },
-		  function(callback) {
-			//some db queries
-			callback();				
-		  },
+                     //some db queries
+                     callback();       
+                  },
                   function(callback) {
-			//some db queries
-			callback();				
-		  }
-               ], 
-	       function(err, results) {
-			if (err) {
-				throw err;
-			}
-		        //now all parallel task have finished
-		        console.log('now all query done, yeah!');
-		        res.render('tt1', {devPkg:xxxxxx});								
-		});
+                     //some db queries
+                     callback();       
+                  },
+                  function(callback) {
+                    //some db queries
+                    callback();       
+                  }
+                ], 
+                function(err, results) {
+                  if (err) {
+                    throw err;
+                  }
+                //now all parallel task have finished
+                console.log('now all query done, yeah!');
+                res.render('tt1', {devPkg:xxxxxx});               
+                });
 ```
