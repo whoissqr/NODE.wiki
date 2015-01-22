@@ -20,11 +20,11 @@ async.parallel([
                   }
                 ], 
                 function(err, results) {
-                  if (err) {
-                    throw err;
-                  }
-                //now all parallel task have finished
-                console.log('now all query done, yeah!');
-                res.render('tt1', {devPkg:xxxxxx});               
+                    if (err) {
+                      throw err;
+                    }
+                    //now all parallel task have finished
+                    console.log('now all query done, yeah!');
+                    res.render('tt1', {devPkg:xxxxxx});               
                 });
 ```
