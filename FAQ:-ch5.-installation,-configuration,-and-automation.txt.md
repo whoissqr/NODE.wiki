@@ -1,6 +1,6 @@
 ##Where is 'npm install' installing to?
-with '-g' option specified, npm will install lib modules to  [C:\Users\$username\AppData\Roaming\npm\node_moduels\].
-without '-g' option specified, npm will install lib modules to project local directory [.\node_modules].
+*with '-g' option specified, npm will install lib modules to  [C:\Users\$username\AppData\Roaming\npm\node_moduels\].
+*without '-g' option specified, npm will install lib modules to project local directory [.\node_modules].
 
 ##Common practice to manage server side js module
 We can define the list of required js module and its versions in package.json.
