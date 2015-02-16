@@ -6,6 +6,9 @@
 We can define the list of required js modules and their versions in package.json.
 Then use 'npm install' to install them locally.
 
+##Common practice to manage client (browser) side js module
+You can link your client side js modules to CDN locations instead of keeping them locally.
+
 ##What if we want to install certain modules globally
 The following package.json will install nodemon globally and all other libs locally.
 ```JSON5
