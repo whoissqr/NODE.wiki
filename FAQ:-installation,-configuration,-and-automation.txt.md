@@ -2,6 +2,16 @@
 * with '-g' option specified, npm will install lib modules to  [C:\Users\$username\AppData\Roaming\npm\node_moduels\].
 * without '-g' option specified, npm will install lib modules to project local directory [.\node_modules].
 
+##Installing native js module
+There are times when some js modules are released with certain part in source form, and you need to rebuilt them to binaries on win32.
+To do this, you most likely need 2 things: visual studio and win SDK.
+For Visual Studio, you can opt for vs2010 express (free) if you don't already have one.
+For SDK, on win 7, you can download windows SDK 7.1 from MSDN.
+After this, you can launch your command prompt from SDK instead of normal (cmd.exe).  
+![SDK](https://github.com/whoissqr/NODE/blob/master/pic/sdk.jpg)
+In this way, all the MSBuild environment will be properly setup to be ready to compile the MS projects.
+![SDK cmd]https://github.com/whoissqr/NODE/blob/master/pic/sdk_cmd.jpg
+
 ##Common practice to manage server side js module
 We can define the list of required js modules and their versions in package.json.
 Then use 'npm install' to install them locally.
