@@ -3,10 +3,11 @@
 * without '-g' option specified, npm will install lib modules to project local directory [.\node_modules].
 
 ##Common practice to manage server side js module
-We can define the list of required js module and its versions in package.json.
+We can define the list of required js modules and their versions in package.json.
 Then use 'npm install' to install them locally.
 
 ##What if we want to install certain modules globally
+The following package.json will install nodemon globally and all other libs locally.
 ```JSON5
 {
 	"name": "tut1",
@@ -37,3 +38,5 @@ Then use 'npm install' to install them locally.
 ```
 
 ##How to deploy my app.js to actual operating environment,
+In win32 environment, I am using [node-windows](https://github.com/coreybutler/node-windows) to run the nodeJS server as a windows service.
+You can install/uninstall the http server just like normal windows service and you can also log down warning/error messages just like what you normally do for windows service.
