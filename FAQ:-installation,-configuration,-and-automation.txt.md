@@ -10,7 +10,7 @@ For SDK, on win 7, you can download windows SDK 7.1 from MSDN.
 After this, you can launch your command prompt from SDK instead of normal (cmd.exe).  
 ![SDK](https://github.com/whoissqr/NODE/blob/master/pic/sdk.jpg)
 In this way, all the MSBuild environment will be properly setup to be ready to compile the MS projects.
-![SDK cmd]https://github.com/whoissqr/NODE/blob/master/pic/sdk_cmd.jpg
+![SDK cmd](https://github.com/whoissqr/NODE/blob/master/pic/sdk_cmd.jpg)
 
 ##Common practice to manage server side js module
 We can define the list of required js modules and their versions in package.json.
