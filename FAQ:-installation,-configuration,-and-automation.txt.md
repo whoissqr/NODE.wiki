@@ -10,7 +10,7 @@ Then use 'npm install' to install them locally.
 You can link your client side js modules to CDN locations ~~instead of keeping them locally~~.
 
 ##What if we want to install certain modules globally
-The following package.json will install nodemon globally and all other libs locally.
+The following package.json will install <b>nodemon</b> globally and all other libs locally.
 ```JSON5
 {
 	"name": "tut1",
