@@ -11,6 +11,7 @@ After this, you can launch your command prompt from SDK instead of normal (cmd.e
 ![SDK](https://github.com/whoissqr/NODE/blob/master/pic/sdk.jpg)
 In this way, all the MSBuild environment will be properly setup to be ready to compile the MS projects.
 ![SDK cmd](https://github.com/whoissqr/NODE/blob/master/pic/sdk_cmd.jpg)
+
 ![SDK build](https://github.com/whoissqr/NODE/blob/master/pic/sdk_bld.jpg)
 
 ##Common practice to manage server side js module
