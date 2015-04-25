@@ -1,9 +1,10 @@
 ##Tools and setup
 
 1. NODE.js itself. 
-2. A good text editor -- I use Sublime myself; I mention this as you might need 'tab conscious' editor to work well with jade.
-3. Install misc Node.js open source modules using npm. Don't re-invent the wheels!
 
+2. A good text editor -- I use Sublime myself; I mention this as you might need 'tab conscious' editor to work well with jade.
+
+3. Install misc Node.js open source modules using npm. Don't re-invent the wheels!
 
   | NODE libs  | description |
   | :------------ |:------------|
