@@ -14,13 +14,13 @@ I am trying to explore ways to improve this before it is getting worse.
 
 Here is what I found out and implemented:
 
-1) create a index for table lotintro to speed up the query
+1. create a index for table lotintro to speed up the query
 
 ```PLpgSQL
 create index handler_btree_idx on lotintro using btree(length(lotid), handlerid);
 ```
 
-2) create a materialized view for the query so that subsequent query is grabbed from the view instantaneously (well, almost)
+2. create a materialized view for the query so that subsequent query is grabbed from the view instantaneously (well, almost)
 
 ```PLpgSQL
 CREATE MATERIALIZED VIEW handler_list_MV AS
@@ -33,7 +33,7 @@ WITH RECURSIVE t AS (
    )
 SELECT handlerid FROM t WHERE  handlerid IS NOT NULL;
 ```
-3) create a trigger or job to refresh the view regularly; we can do achieve this by
+3. create a trigger or job to refresh the view regularly; we can do achieve this by
 
    a) trigger a function whenever lotintro is updated with new data
 ```PLpgSQL
