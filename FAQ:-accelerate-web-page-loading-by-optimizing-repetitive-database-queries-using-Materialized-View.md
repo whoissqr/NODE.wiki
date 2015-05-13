@@ -93,4 +93,4 @@ SELECT handlerid FROM t WHERE  handlerid IS NOT NULL;
 "                              Buffers: shared hit=486 read=118"
 "Planning time: 1.106 ms"
 ```
-"Execution time: **29.696** ms"
+<pre>Execution time: <b>29.696 ms</b></pre>
