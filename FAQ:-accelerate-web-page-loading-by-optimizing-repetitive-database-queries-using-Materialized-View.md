@@ -31,12 +31,11 @@ WITH RECURSIVE t AS (
    )
 SELECT handlerid FROM t WHERE  handlerid IS NOT NULL;
 ```
-3) create a trigger or job to refresh the view regularly
-   we can do either
-   a) trigger whenever lotintro is updated with new data
+3) create a trigger or job to refresh the view regularly; we can do achieve this by
 
+   a) trigger a function whenever lotintro is updated with new data
 ```PLpgSQL
-   create FUNCTION refresh_mvs()  RETURNS trigger AS $$
+create FUNCTION refresh_mvs()  RETURNS trigger AS $$
 BEGIN
    REFRESH MATERIALIZED VIEW handler_list_MV;
    RETURN NULL;
