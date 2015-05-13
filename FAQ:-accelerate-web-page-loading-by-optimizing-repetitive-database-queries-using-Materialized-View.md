@@ -55,7 +55,7 @@ Note:
 
 2) we need to counter verify the trigger effectiveness and execution time before implement it.
 ```PLpgSQL
-`**explain (analyze on, BUFFERS on, TIMING off)**`
+<b>explain (analyze on, BUFFERS on, TIMING off)<b>
 WITH RECURSIVE t AS (
    (SELECT handlerid FROM lotintro WHERE  length(lotid) = 7 ORDER  BY 1 LIMIT 1)
    UNION ALL
