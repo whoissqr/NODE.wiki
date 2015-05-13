@@ -92,5 +92,5 @@ SELECT handlerid FROM t WHERE  handlerid IS NOT NULL;
 "                              Index Cond: ((length(lotid) = 7) AND (handlerid > t_1.handlerid))"
 "                              Buffers: shared hit=486 read=118"
 "Planning time: 1.106 ms"
-"Execution time: **29.696** ms"
 ```
+"Execution time: **29.696** ms"
