@@ -54,8 +54,9 @@ Note:
 1) expressions used in table index must match exactly with the SQL statement in order for the index to be kicked in during SQL execution; for example, if we used length(...) in SQL statement and char_length(...) in index creation, the index will not work at all.
 
 2) we need to counter verify the trigger effectiveness and execution time before implement it.
-```PLpgSQL
+
 <pre><b>explain (analyze on, BUFFERS on, TIMING off)</b></pre>
+```PLpgSQL
 WITH RECURSIVE t AS (
    (SELECT handlerid FROM lotintro WHERE  length(lotid) = 7 ORDER  BY 1 LIMIT 1)
    UNION ALL
