@@ -1,25 +1,24 @@
-in this single-page application, before web page is rendered, we need to crunch some data from database to be used for the search box suggestions (see twitter-typeahead and bloodhound). Consider this particular SQL statement:
-
+For this single-page application, before web page is rendered, we need to crunch some data from database to be used for the search box suggestions (see twitter-typeahead and bloodhound). For example, we want to grab all existing handler ids so that user don't have to type he full name of any particular handler id. Consider this particular SQL statement:
 ```PLpgSQL
 SELECT distinct handlerid from lotintro where length(lotid) = 7;
 ```
-This will be executed in the server side (Node.js) for every single incoming visitor and the returned array of strings will be matched to match with user input in the search box. Over here, we observed that:
+This will be executed in the server side (Node.js) for every single incoming visitor and the returned array of strings will be matched with user input in the search box. Over here, we observed that:
 
-1) the statement needs to scan through all rows in lotintro table (400k+ records), and thus very slow.
-2) the returned results will likely stay the same for months.
-3) when incoming visitors increases, the massive queries will probably cause a burden to database server.
++ the statement will scan through all rows in _lotintro_ table (400k+ records), and thus very slow.
++ the returned results will likely stay the same for months.
++ when incoming visitors increases, the massive queries will probably creates a burden to database server.
 
 I am trying to explore ways to improve this.
 
 Here is what I found out and implemented:
 
-1) create a index for table lotintro
+1) create a index for table lotintro to speed up the query
 
 ```PLpgSQL
 create index handler_btree_idx on lotintro using btree(length(lotid), handlerid);
 ```
 
-2) create a materialized view for the query
+2) create a materialized view for the query so that subsequent query is grabbed from the view instantaneously (well, almost)
 
 ```PLpgSQL
 CREATE MATERIALIZED VIEW handler_list_MV AS
@@ -48,7 +47,7 @@ CREATE TRIGGER updateMV AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE
    for each statement
    execute procedure refresh_mvs();
 ```
-   b) or set up scheduled job in pgAgent (you need to install this as additional utility using stack builder).
+   b) or refresh it less frequently by setting up scheduled job in pgAgent (you need to install this as additional utility using stack builder) according to user defined frequencies.
    
 
 
