@@ -1,14 +1,14 @@
-For this single-page application, before web page is rendered, we need to crunch some data from database to be used for the search box suggestions (see twitter-typeahead and bloodhound). For example, we want to grab all existing handler ids so that user don't have to type he full name of any particular handler id. Consider this particular SQL statement:
+For this single-page application, before web page is rendered, we need to crunch some data from database to be used as search box suggestions (see twitter-typeahead and bloodhound). For example, we want to grab all existing handler ids so that user don't have to type he full name of any particular handler id. Consider this particular SQL statement:
 ```PLpgSQL
 SELECT distinct handlerid from lotintro where length(lotid) = 7;
 ```
-This will be executed in the server side (Node.js) for every single incoming visitor and the returned array of strings will be matched with user input in the search box. Over here, we observed that:
+This will be executed in the server side (Node.js) for every single incoming visitor and the returned array of strings will be matched with user input in the search box and shown as pop-up suggestions in the search box. Over here, we observed that:
 
 + the statement will scan through all rows in _lotintro_ table (400k+ records), and thus very slow.
 + the returned results will likely stay the same for months.
-+ when incoming visitors increases, the massive queries will probably creates a burden to database server.
++ when incoming visitors increases, the massive queries will probably create a burden to database server.
 
-I am trying to explore ways to improve this.
+I am trying to explore ways to improve this before it is getting worse.
 
 Here is what I found out and implemented:
 
