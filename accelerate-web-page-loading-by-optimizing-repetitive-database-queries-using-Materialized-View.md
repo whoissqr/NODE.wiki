@@ -1,4 +1,5 @@
 in this single-page application, before web page is rendered, we need to crunch some data from database to be used for the search box suggestions (see twitter-typeahead and bloodhound). Consider this particular SQL statement:
+
 '''PLpgSQL
 SELECT distinct handlerid from lotintro where length(lotid) = 7;
 '''
@@ -13,9 +14,13 @@ I am trying to explore ways to improve this.
 Here is what I found out and implemented:
 
 1) create a index for table lotintro
+
+'''PLpgSQL
 create index handler_btree_idx on lotintro using btree(length(lotid), handlerid);
+'''
 
 2) create a materialized view for the query
+
 '''PLpgSQL
 CREATE MATERIALIZED VIEW handler_list_MV AS
 WITH RECURSIVE t AS (
@@ -30,6 +35,7 @@ SELECT handlerid FROM t WHERE  handlerid IS NOT NULL;
 3) create a trigger or job to refresh the view regularly
    we can do either
    a) trigger whenever lotintro is updated with new data
+
 '''PLpgSQL
    create FUNCTION refresh_mvs()  RETURNS trigger AS $$
 BEGIN
@@ -37,12 +43,11 @@ BEGIN
    RETURN NULL;
 END;
 $$ LANGUAGE plpgsql;
-'''
 CREATE TRIGGER updateMV AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE
    ON lotintro
    for each statement
    execute procedure refresh_mvs();
-
+'''
    b) or set up scheduled job in pgAgent (you need to install this as additional utility using stack builder).
    
 
