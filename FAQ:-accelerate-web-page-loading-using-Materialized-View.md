@@ -51,9 +51,9 @@ CREATE TRIGGER updateMV AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE
 b) or refresh it less frequently by setting up scheduled job in pgAgent (you need to install this as additional utility using stack builder) according to user defined frequencies.
    
 ### Note:
-1) expressions used in table index must match exactly with the SQL statement in order for the index to be kicked in during SQL execution; for example, if we used length(...) in SQL statement and char_length(...) in index creation, the index will not work at all.
+1) expressions used in table index must match exactly with the SQL statement in order for the index to be invoked during SQL execution; for example, if we used length(...) in SQL statement and char_length(...) in index creation, the index will not work at all.
 
-2) we need to counter verify the trigger effectiveness and execution time before implement it.
+2) we can validate the trigger and execution time using _explain_.
 
 <pre><b>explain (analyze on, BUFFERS on, TIMING off)</b></pre>
 ```PLpgSQL
