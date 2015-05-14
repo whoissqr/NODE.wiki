@@ -1,4 +1,4 @@
-For this single-page application, before web page is rendered, we need to crunch some data from database to be used as search box suggestions (see twitter-typeahead and bloodhound). For example, we want to grab all existing handler ids so that user don't have to type he full name of any particular handler id. 
+For this single-page application, before web page is rendered, we need to crunch some data from database to be used as search box suggestions (see [typeahead.js](http://twitter.github.io/typeahead.js/) and [bloodhound](https://github.com/twitter/typeahead.js/blob/master/doc/bloodhound.md)). For example, we want to grab all existing handler ids so that user don't have to type he full name of any particular handler id. 
 
 Consider this particular SQL statement:
 ```PLpgSQL
