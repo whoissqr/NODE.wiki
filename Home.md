@@ -12,5 +12,7 @@ https://github.com/whoissqr/NODE/wiki/note:-how-to-run-nested-database-queries-i
 how to run a few unrelated task in parallel in NODEJS?<br>
 https://github.com/whoissqr/NODE/wiki/how-to-run-a-few-unrelated-task-in-parallel-in-NODEJS
 
+how to accelerate web page loading using Materialized View?
+https://github.com/whoissqr/NODE/wiki/FAQ:-accelerate-web-page-loading-using-Materialized-View
 
 
