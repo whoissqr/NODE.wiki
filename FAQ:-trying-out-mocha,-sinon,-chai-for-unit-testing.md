@@ -6,7 +6,7 @@ The actual code to implement the test is here: [search_AJAX_spec.js](https://git
 
 Over here, we try to send 3 different kinds of sample queries to AJAX and verify the returned number of records.
 
-'''
+```JavaScript
  lotid_search: function(target, cb) {
     var self = this;
     var params = {};
@@ -24,12 +24,12 @@ Over here, we try to send 3 different kinds of sample queries to AJAX and verify
       }
     });
   },
-'''
-'''
+```
+```JavaScript
   it('should reply an ajax call with lotid', function(done) {
     search.lotid_search('', function(err, count){ 
         expect(count).to.equal(5);
         done();
     });
   });
-'''
+```
