@@ -4,7 +4,9 @@ In order to run the unit test, make sure database server and nodemon is started,
 
 The actual code to implement the test is here: [search_AJAX_spec.js](https://github.com/whoissqr/NODE/blob/master/test/search_AJAX_spec.js)
 
-Over here, we try to send 3 different kinds of sample queries to AJAX and verify the returned number of records.
+Over here, we try to send 3 different kinds of sample queries [lotid_search, handlerid_search, teserid_search] to AJAX and verify the returned number of records.
+
+For example, to test out lotid based search,
 
 ```JavaScript
  lotid_search: function(target, cb) {
