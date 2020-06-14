@@ -40,7 +40,7 @@ When 'Submit' button is clicked, user input is sent back to AJAX (implemented us
   | [lodash](https://lodash.com/)        | A utility library delivering consistency, customization, performance, & extras.                                            | 
   | [jquery](http://jquery.com/)        | A fast, small, and feature-rich JavaScript library.                                                                         | 
   | [node-windows](https://github.com/coreybutler/node-windows)  | A library which helps to wrap Node.js server in windows service form. | 
-  | [typeahea.js](http://twitter.github.io/typeahead.js/) | a flexible JavaScript library that provides a strong foundation for building robust typeaheads. |
+  | [typeahead.js](http://twitter.github.io/typeahead.js/) | a flexible JavaScript library that provides a strong foundation for building robust typeaheads. |
   | [DataTables](http://www.datatables.net/) | DataTables is a plug-in for the jQuery Javascript library, which adds interaction control to any HTML table. |
   | [handlebars](http://handlebarsjs.com/) | Handlebars provides the power necessary to let you build semantic templates effectively with no frustration. |
   | [Datejs](http://www.datejs.com/) | Datejs is an open-source JavaScript Date Library. |
